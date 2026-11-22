@@ -17,7 +17,7 @@ O sistema utiliza **multi-tenancy**, permitindo que um mesmo usuário possa esta
 ## Stack
 
 | Camada | Tecnologias |
-|---|---|
+| --- | --- |
 | Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui |
 | Backend | Node.js, NestJS, REST, Prisma ORM |
 | Banco | PostgreSQL 16 |
@@ -37,7 +37,7 @@ O sistema utiliza **multi-tenancy**, permitindo que um mesmo usuário possa esta
 ### Clonar o repositório
 
 ```bash
-git clone git@github.com:feliperafaldini/erp_veterinario.git
+git clone https://github.com/feliperafaldini/erp_veterinario.git
 cd erp_veterinario
 ```
 
@@ -130,7 +130,7 @@ Os scripts de teste serão ampliados conforme a suíte automatizada do projeto f
 As decisões de arquitetura e as regras de negócio ficam fora do README:
 
 | Documento | Conteúdo |
-|---|---|
+| --- | --- |
 | [`docs/visao-tecnica.md`](docs/visao-tecnica.md) | Arquitetura, multi-tenancy, autenticação, RBAC, modelo de domínio, estrutura e banco |
 | [`docs/architecture.md`](docs/architecture.md) | Identidade, sessões, tokens JWT e autorização |
 | [`docs/business-rules.md`](docs/business-rules.md) | Regras de negócio por entidade e papel |
