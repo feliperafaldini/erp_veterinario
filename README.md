@@ -384,7 +384,7 @@ O seed é idempotente, portanto pode ser executado novamente sem criar registros
 ### Clonar o repositório
 
 ```bash
-git clone git@github.com:feliperafaldini/erp_veterinario.git
+git clone https://github.com/feliperafaldini/erp_veterinario.git
 cd erp_veterinario
 ```
 
