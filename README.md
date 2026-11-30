@@ -164,24 +164,28 @@ As skills do OpenCode ficam em `.opencode/skills/`.
 * [x] JWT authentication guard
 * [x] Tenant guard
 * [x] Permission guard
+* [x] Módulo de usuários
+* [x] Módulo de veterinários e especialidades
+* [x] Módulo de tutores
+* [x] Módulo de animais (vínculo com tutores, espécies e raças)
+* [x] Histórico do animal: peso, vacinas, alergias e medicações
+* [x] Agendamentos
+* [x] Consultas
+* [x] Diagnósticos
+* [x] Testes automatizados do backend (Vitest + Supertest, um arquivo por módulo em `test/`)
 
 ### Em desenvolvimento
 
-* [ ] Testes automatizados completos
-* [ ] Módulo de veterinários
-* [ ] Módulo de tutores
-* [ ] Módulo de animais
-* [ ] Frontend React
-* [ ] Integração frontend/backend
-* [ ] Dockerização completa da aplicação
+* [ ] Frontend React (protótipo de demonstração em `frontend/`, integrado à API via proxy `/api`; as telas de estoque e custos são apenas prévias visuais com dados fictícios, sem backend)
+* [ ] Testes do frontend
+* [ ] Testes end-to-end
+* [ ] Dockerização completa da aplicação (hoje o `docker-compose.yml` sobe apenas o banco)
 * [ ] Preparação para deploy local
 
 ### Planejado
 
 * [ ] Gestão clínica
-* [ ] Consultas
 * [ ] Prontuários
-* [ ] Diagnósticos
 * [ ] Prescrições
 * [ ] Relatórios
 * [ ] Funcionalidades administrativas adicionais

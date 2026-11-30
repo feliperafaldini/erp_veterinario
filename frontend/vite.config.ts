@@ -15,12 +15,12 @@ export default defineConfig({
   server: {
     port: 5173,
     // O host do túnel (trycloudflare) só é conhecido em runtime.
-    allowedHosts: ['.trycloudflare.com'],
+    allowedHosts: ['.trycloudflare.com', '.ngrok-free.dev', '.ts.net'],
     proxy,
   },
   preview: {
     port: 4173,
-    allowedHosts: ['.trycloudflare.com'],
+    allowedHosts: ['.trycloudflare.com', '.ngrok-free.dev', '.ts.net'],
     proxy,
   },
 });

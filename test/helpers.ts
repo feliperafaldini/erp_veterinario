@@ -1,10 +1,11 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import cookieParser from 'cookie-parser';
 import { AppModule } from '../src/app/app.module';
+import { configureApp } from '../src/app/configure-app';
 import { TestModule } from '../src/test/test.module';
 import { PrismaService } from '../src/prisma';
+import { assertTestDatabaseName } from './test-database-url';
 
 export interface TestUser {
   userId: string;
@@ -24,17 +25,7 @@ export async function createTestApp(): Promise<INestApplication> {
 
   const app = moduleFixture.createNestApplication();
 
-  app.use(cookieParser());
-
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-    }),
-  );
-
-  app.setGlobalPrefix('api');
+  configureApp(app);
 
   await app.init();
 
@@ -52,6 +43,14 @@ export function getPrisma(app: INestApplication): PrismaService {
 
 export async function cleanupDatabase(app: INestApplication): Promise<void> {
   const prisma = getPrisma(app);
+
+  // Defesa em profundidade: confere no próprio PostgreSQL a qual banco a
+  // conexão aponta antes de apagar qualquer coisa. Se a configuração do
+  // Vitest falhar e o app conectar no banco de desenvolvimento, para aqui.
+  const [{ current_database: databaseName }] = await prisma.$queryRaw<
+    { current_database: string }[]
+  >`SELECT current_database()`;
+  assertTestDatabaseName(databaseName);
 
   await prisma.session.deleteMany();
   await prisma.userTenantRole.deleteMany();
@@ -80,7 +79,7 @@ export async function cleanupDatabase(app: INestApplication): Promise<void> {
   await prisma.tenantVeterinarian.deleteMany();
   await prisma.veterinarian.deleteMany();
   // Catálogo global criado por teste (upsert): sem isso as linhas
-  // acumulam no banco de desenvolvimento entre as rodadas da suíte.
+  // acumulam no banco de teste entre as rodadas da suíte.
   await prisma.breed.deleteMany();
   await prisma.species.deleteMany();
   await prisma.specialty.deleteMany();
